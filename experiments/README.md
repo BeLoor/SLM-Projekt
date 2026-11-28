@@ -1,0 +1,1 @@
+Hier findest du alle Experimente die vor der entscheidung für eine Komponente durchgeführt wurden

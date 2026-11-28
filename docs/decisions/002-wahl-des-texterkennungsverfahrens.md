@@ -66,7 +66,7 @@ Legende:
 
 * ✓ erfüllt
 * (✓) grundsätzlich erfüllt, die Qualität muss der Test zeigen
-* ✗ nicht erfüllt
+* X nicht erfüllt
 * X! nicht erfüllt bei einem Muss-Kriterium (K.-o.)
 * ? erst mit Test oder weiterer Klärung beurteilbar
 * n. b. nicht bewertet, weil die Option bereits ausgeschieden ist
@@ -97,7 +97,7 @@ Anmerkungen:
 * (h) Die Verarbeitung läuft lokal. Die Daten verlassen die eigene Infrastruktur nicht.
 * (i) Die Scans enthalten urheberrechtlich geschützte Artikel und personenbezogene Daten, z. B. Namen und Telefonnummern. Beim Cloud-Dienst gehen sie an einen Drittanbieter. Das erfordert einen Auftragsverarbeitungsvertrag [7] und eine Klärung mit den Rechteinhabern. Beides liegt nicht vor.
 * (j) Muss im Test gemessen werden.
-* (k) Allgemeine VLMs schreiben unsicher erkannte Wörter oft in eine plausible Form um, statt sie wörtlich zu übernehmen [8]. Auf verschlechterten Vorlagen neigen sie zudem zu erfundenen Inhalten [9]. Solche Fehler sind im Ergebnis nicht als Fehler erkennbar. OCR-spezialisierte VLMs sind laut [8] deutlich weniger betroffen. Sie gehören nicht zu den betrachteten Optionen.
+* (k) Allgemeine VLMs schreiben unsicher erkannte Wörter oft in eine plausible Form um, statt sie wörtlich zu übernehmen [8]. Auf verschlechterten Vorlagen neigen sie zudem zu erfundenen Inhalten [9]. Solche Fehler sind im Ergebnis nicht als Fehler erkennbar. OCR-spezialisierte VLMs sind laut [8] deutlich weniger betroffen, aber sie gehören nicht zu den betrachteten Optionen.
 * (l) Lässt sich erst im Betrieb beurteilen.
 * (m) Das Layout-Modell erkennt unter anderem Überschriften sowie Kopf- und Fußzeilen der Seite [3]. Das hilft bei Artikelgrenzen und Quelle. Ob das bei Zeitungsseiten reicht, muss der Test zeigen.
 
