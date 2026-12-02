@@ -54,3 +54,5 @@ Ein angenommenes ADR wird inhaltlich nicht mehr verändert. Erlaubt sind nur Kor
 | --- | --- | --- | --- |
 | [000](000-adrs-verwenden.md) | Dokumentation für Architekturentscheidungen | accepted | 2026-11-12 |
 | [001](001-rag-statt-fine-tuning.md) | RAG statt Fine-Tuning | accepted | 2026-11-18 |
+| [002](002-wahl-des-texterkennungsverfahrens.md) | Wahl des Texterkennungsverfahrens | proposed | 2026-11-26 |
+| [003](003-wahl-der-host-plattform.md) | Wahl der Host-Plattform | proposed | 2026-11-28 |
