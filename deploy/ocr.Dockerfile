@@ -7,19 +7,24 @@ ENV DEBIAN_FRONTEND=noninteractive
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
-        python3 python3-pip \
-        tesseract-ocr tesseract-ocr-deu tesseract-ocr-osd \
-        poppler-utils \
-        libgl1 libglib2.0-0 \
+    python3 python3-pip \
+    tesseract-ocr tesseract-ocr-deu tesseract-ocr-osd \
+    poppler-utils \
+    libgl1 libglib2.0-0 \
     && rm -rf /var/lib/apt/lists/*
 
 # Feste Version, damit die Testergebnisse reproduzierbar bleiben
 RUN pip3 install --no-cache-dir --upgrade pip \
-    && pip3 install --no-cache-dir docling==2.152.0
+    && pip3 install --no-cache-dir torch torchvision --index-url https://download.pytorch.org/whl/cu126 \
+    && pip3 install --no-cache-dir docling==2.152.0 \
+    && pip3 install --no-cache-dir pytesseract \
+    && pip3 install --no-cache-dir easyocr pytesseract
 
 # Docling lädt seine Modelle beim ersten Lauf nach $HOME.
 # /cache liegt in einem Volume, damit das nur einmal passiert.
-RUN mkdir /cache && chmod 777 /cache
+RUN mkdir -p /usr/local/lib/python3.10/dist-packages/rapidocr/models \
+    && chmod -R 777 /usr/local/lib/python3.10/dist-packages/rapidocr
+
 ENV HOME=/cache \
     PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1

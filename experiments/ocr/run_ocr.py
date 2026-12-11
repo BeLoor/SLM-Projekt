@@ -5,13 +5,16 @@ from dataclasses import asdict
 from pathlib import Path
 
 from src.domain_slm.ingestion.ocr.tesseract import TesseractEngine
-# from src.domain_slm.ingestion.ocr.docling import DoclingEngine
-# from src.domain_slm.ingestion.ocr.tesseract_docling import TesseractDoclingEngine
+from src.domain_slm.ingestion.ocr.docling import DoclingEngine
+from src.domain_slm.ingestion.ocr.tesseract_docling import TesseractDoclingEngine
+from src.domain_slm.ingestion.ocr.easyOCR import EasyOcrEngine
+
 
 ENGINES = {
     "tesseract": TesseractEngine,
-    # "docling": DoclingEngine,
-    # "tesseract_docling": TesseractDoclingEngine,
+    "docling": DoclingEngine,
+    "tesseract_docling": TesseractDoclingEngine,
+    "easyOCR" : EasyOcrEngine,
 }
 
 INPUT = Path("data/raw")
