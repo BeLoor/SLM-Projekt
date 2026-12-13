@@ -8,7 +8,7 @@ import pypdfium2 as pdfium
 import pytesseract
 from PIL import Image
 
-from .base import OcrEngine, OcrResult, PageResult
+from .base import OcrEngine, OcrResult, PageResult, validate_pages
 
 
 class EasyOcrEngine(OcrEngine):
@@ -58,9 +58,9 @@ class EasyOcrEngine(OcrEngine):
             if isinstance(entry, (list, tuple)) and len(entry) >= 2 and str(entry[1]).strip()
         )
 
-    def run(self, pdf: Path) -> OcrResult:
+    def run(self, pdf: Path, pages: list[int] | None = None) -> OcrResult:
         start = time.perf_counter()
-        pages: list[PageResult] = []
+        results: list[PageResult] = []
         rotations_applied: dict[int, int] = {}
 
         with tempfile.TemporaryDirectory() as tmp:
@@ -68,9 +68,11 @@ class EasyOcrEngine(OcrEngine):
             doc = pdfium.PdfDocument(str(pdf))
 
             try:
-                for idx in range(len(doc)):
-                    page_no = idx + 1
-                    page = doc[idx]
+                # check first: doc[-1] would silently return the last page for page 0
+                if pages:
+                    validate_pages(pdf, pages)
+                for page_no in pages or range(1, len(doc) + 1):
+                    page = doc[page_no - 1]
                     bitmap = page.render(scale=self.scale)
                     pil_img = bitmap.to_pil().convert("RGB")
                     bitmap.close()
@@ -87,14 +89,14 @@ class EasyOcrEngine(OcrEngine):
                     page_text = self._read_page_text(oriented_img)
                     oriented_img.close()
 
-                    pages.append(PageResult(page=page_no, markdown=page_text))
+                    results.append(PageResult(page=page_no, markdown=page_text))
             finally:
                 doc.close()
 
         return OcrResult(
             source=pdf,
             engine=self.name,
-            pages=pages,
+            pages=results,
             seconds=time.perf_counter() - start,
             meta={
                 "lang": self.lang,
