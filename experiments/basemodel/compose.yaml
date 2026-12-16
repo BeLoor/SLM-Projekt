@@ -1,0 +1,22 @@
+# docker compose -f experiments/basemodel/compose.yaml up -d
+services:
+  ollama:
+    image: ollama/ollama:0.40.22
+    ports:
+      - "127.0.0.1:11434:11434" 
+    volumes:
+      - ollama-modelle:/root/.ollama
+    environment:
+      OLLAMA_NUM_PARALLEL: "1"
+      OLLAMA_MAX_LOADED_MODELS: "1"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    restart: unless-stopped
+
+volumes:
+  ollama-modelle:

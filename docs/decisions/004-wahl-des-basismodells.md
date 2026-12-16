@@ -1,6 +1,6 @@
 ---
-status: proposed
-date: 2026-12-10
+status: accepted
+date: 2026-12-16
 decision-makers: BeLoor, Mystery676767
 consulted: BeLoor, Mystery676767
 informed: BeLoor, Mystery676767
@@ -9,7 +9,7 @@ informed: BeLoor, Mystery676767
 
 ## Kontext und Problemstellung
 
-Mit [ADR 001](001-rag-statt-fine-tuning.md) ist entschieden, dass das Fachwissen per RAG bereitgestellt wird. Offen ist, welches generative Sprachmodell die Antworten aus den gefundenen Textabschnitten formuliert. Diese Frage ist auch im [Architekturentwurf](../planning/architekturentwurf.md) offen ("Hier ist zu entscheiden, welches und welche Größe").
+Mit [ADR 001](001-rag-statt-fine-tuning.md) ist entschieden, dass das Fachwissen per RAG bereitgestellt wird. Offen ist, welches generative Sprachmodell die Antworten aus den gefundenen Textabschnitten formuliert.
 
 Das Modell muss lokal auf einer RTX 4080 SUPER (16 GB VRAM) laufen, siehe [Problemverständnis](../planning/problemverstaendnis.md). Im Grafikspeicher müssen das Modell, der Kontext mit den eingefügten Textabschnitten und gegebenenfalls das Embedding-Modell gleichzeitig Platz finden.
 
@@ -19,11 +19,11 @@ Welches offene Sprachmodell erfüllt diese Bedingungen und beantwortet Fragen zu
 
 * Das Modell läuft quantisiert auf einer RTX 4080 SUPER (16 GB VRAM) und lässt genug Speicher für Kontext und Embedding-Modell
 * Gutes Textverständnis auf Deutsch, auch wenn der Kontext OCR-Fehler enthält
-* Das Modell hält sich an den Kontext. Es benennt fehlende Informationen, statt zu raten und nennt bei widersprüchlichen Quellen beide Varianten.
+* Das Modell hält sich an den Kontext. Es benennt fehlende Informationen, anstatt zu raten, und nennt bei widersprüchlichen Quellen beide Varianten.
 * Das Kontextfenster reicht für mehrere eingefügte Textabschnitte
 * Das Modell läuft unter einer Lizenz, die die Nutzung im Projekt erlaubt
 * Betrieb über eine verbreitete lokale Laufzeitumgebung (z. B. Ollama), damit das System langfristig wartbar bleibt
-* Das Projekt untersucht ein Small Language Model. Lu et al. setzen die Obergrenze für SLMs bei 5 Mrd. Parametern [1]. Innerhalb des Projektes (ursprüngliche Aufgabestellung von Dirk) ist diese Grenze aber nicht verpflichtend
+* Das Projekt untersucht ein Small Language Model. Lu et al. setzen die Obergrenze für SLMs bei 5 Mrd. Parametern [1]. Innerhalb des Projektes (ursprüngliche Aufgabenstellung von Dirk) ist diese Grenze aber nicht verpflichtend.
 
 ## Betrachtete Optionen
 
@@ -37,14 +37,14 @@ Wie diese fünf Modelle ausgewählt wurden, steht unter [Auswahl der Optionen](#
 
 ## Entscheidung
 
-Gewählte Option: noch offen. Die Entscheidung wird nach dem Vergleichstest getroffen, der unter "Weitere Informationen" beschrieben ist.
+Gewählte Option: Gemma 4 12B. Die Entscheidung wurde nach dem Vergleichstest getroffen, der unter "Weitere Informationen" beschrieben ist.
 
 ### Konsequenzen
 
 * Gut, weil die Wahl auf Messungen mit den eigenen Testdaten beruht und nicht nur auf allgemeinen Benchmarks
 * Gut, weil der Vergleichstest gleichzeitig die Messgrundlage für die Halluzinationsrate aus ADR 001 liefert
 * Gut, weil das Modell über die Laufzeitumgebung austauschbar bleibt, falls später ein besseres Modell erscheint
-* Schlecht, weil der Vergleichstest vor der Entscheidung Zeit kostet
+* Schlecht, weil der Vergleichstest vor der Entscheidung Zeit kostete
 * Schlecht, weil ein späterer Modellwechsel eine erneute Evaluation erfordert
 
 ### Bestätigung
@@ -79,7 +79,7 @@ Kleinere Variante derselben Modellreihe [2].
 Mittelgroßes Modell der Gemma-4-Familie von Google, veröffentlicht im Juni 2026 [3].
 
 * Gut, weil es unter Apache 2.0 lizenziert ist [3]
-* Gut, weil es ein Kontextfenster von 256.000 Token hat [3]
+* Gut, weil es ein Kontextfenster von 256.000 Token hat [8]
 * Gut, weil es laut Google nahe an das größere Gemma 4 26B herankommt und dabei weniger als die Hälfte des Speichers braucht [3]
 * Neutral, weil die multimodalen Fähigkeiten (Bild, Audio) für das Projekt nicht benötigt werden
 * Schlecht, weil es mehr VRAM als die 9B-Modelle belegt und weniger Platz für den Kontext bleibt
@@ -100,20 +100,19 @@ Vollständig offenes Modell eines europäischen Forschungskonsortiums, trainiert
 
 * Gut, weil Deutsch zu den Schwerpunktsprachen gehört [5]
 * Gut, weil neben den Gewichten auch Trainingsdaten und Code offen sind [5]. Das passt zu einem wissenschaftlichen Projekt.
-* Neutral, weil die Verfügbarkeit in Ollama noch geprüft werden muss
 * Schlecht, weil es nicht auf allgemeine Leistungsfähigkeit optimiert ist. Wie es im Vergleich zu Qwen3.5 und Gemma 4 abschneidet, muss der Test zeigen.
 
 ## Weitere Informationen
 
 ### Auswahl der Optionen
 
-Die fünf Optionen sind eine Vorauswahl. Den ganzen Markt haben wir nicht verglichen. Welches Modell gewählt wird, entscheidet der Vergleichstest.
+Die fünf Optionen sind eine Vorauswahl. Den ganzen Markt haben wir nicht verglichen, und welches Modell gewählt wird, entscheidet der Vergleichstest.
 
 Für alle fünf Modelle gelten dieselben Bedingungen aus den Entscheidungstreibern:
 
 * Die Lizenz erlaubt die Nutzung im Projekt. Alle fünf stehen unter Apache 2.0 [4, 6, 7, 8, 11].
-* Laut Modellkarte kann das Modell mehrere Sprachen. Ministral 3 und EuroLLM-9B nennen Deutsch ausdrücklich [9, 11]. Qwen3.5 und Gemma 4 nennen nur Zahlen. Qwen3.5 unterstützt 201 Sprachen und Dialekte [6, 7]. Gemma 4 unterstützt über 35 Sprachen und wurde mit über 140 trainiert [8]. Wie gut ihr Deutsch ist, zeigt erst der Test.
-* Die quantisierten Gewichte belegen höchstens gut die Hälfte des VRAM. Beim größten Modell, Ministral 3 14B, sind sie in Q4_K_M 8,24 GB groß [10]. Die anderen Modelle haben weniger Parameter [6, 7, 8, 11]. Ob der Rest für Kontext und Embedding-Modell reicht, misst der Test.
+* Laut Modellkarte kann das Modell mehrere Sprachen. Ministral 3 und EuroLLM-9B nennen Deutsch ausdrücklich [9, 11]. Qwen3.5 und Gemma 4 nennen nur Zahlen. Qwen3.5 unterstützt 201 Sprachen und Dialekte [6, 7]. Gemma 4 unterstützt über 35 Sprachen und wurde mit über 140 trainiert [8]. Wie gut ihr Deutsch ist, zeigt aber erst der Test.
+* Die quantisierten Gewichte belegen höchstens gut die Hälfte des VRAM. Beim größten Modell, Ministral 3 14B, sind sie in Q4_K_M 8,24 GB groß [10]. Die anderen Modelle haben weniger Parameter [6, 7, 8, 11].
 
 Von jeder Modellreihe wird die neueste Generation getestet, die es mit höchstens 14 Mrd. Parametern gibt (Stand 10.12.2026). Davon kommt jeweils die größte Variante in den Test. Aus der Qwen3.5-Reihe kommt zusätzlich die 4B-Variante dazu. Kleinere Größen der anderen Reihen wurden nicht aufgenommen, damit der Test bei fünf Modellen bleibt.
 
@@ -125,27 +124,47 @@ Jedes Modell ist aus einem eigenen Grund dabei:
 * Ministral 3 14B nennt Deutsch ausdrücklich als unterstützte Sprache [9]. In den Benchmarks des Herstellers liegt die Instruct-Variante vor Qwen3 14B und Gemma 3 12B [4].
 * EuroLLM-9B wurde für die 24 Amtssprachen der EU trainiert [5].
 
-Die Modelle haben zwischen 4 und 14 Mrd. Parameter. So zeigt der Test auch, ob ein kleineres Modell reicht.
+Die Modelle haben zwischen 4 und 14 Mrd. Parameter. Auf diese Weise zeigt der Test auch, ob ein kleineres Modell reicht.
 
-Nicht dabei sind:
-
-* gpt-oss-20b, weil es ein Reasoning-Modell ist. Modellkarte und Ollama-Dokumentation nennen nur die Stufen low, medium und high [12, 14]. Mit 21 Mrd. Parametern ist es außerdem deutlich größer als die fünf Optionen [12].
-* K2 Horizon 7B, weil es ebenfalls ein Reasoning-Modell ist. Die Modellkarte rät von den niedrigen Stufen ab und gibt als Sprache nur Englisch an [13].
-
-Ein Modell außerhalb dieser Auswahl kann besser sein, deshalb lässt sich der Vergleichstest lässt sich  mit diesem Modell wiederholen.
+Ein Modell außerhalb dieser Auswahl kann besser sein, deshalb lässt sich der Vergleichstest mit anderen Modellen wiederholen.
 
 ### Vorgehen beim Vergleichstest
 
-Die Modelle werden getestet, bevor das Retrieval existiert. Zu jeder Frage aus dem Testfragenkatalog wird die im Feld `quelle` angegebene Seite direkt in den Prompt gegeben. So wird nur die Fähigkeit des Modells gemessen, nicht die Qualität des Retrievals.
+Die Modelle werden getestet, bevor das Retrieval final existiert. Zu jeder Frage aus dem Testfragenkatalog werden die im Feld "quelle" angegebenen Seiten in den Prompt gegeben, so wie die Texterkennung sie vorläufig erfasst hat. Die Texte werden nicht perfekt erfasst sein, aber damit muss das Modell im laufenden Betrieb auch fertig werden.
 
 * Alle Modelle laufen mit derselben Quantisierung, demselben Prompt und derselben Laufzeitumgebung
-* Alle Modelle laufen ohne Thinking. Bei Qwen3.5 ist Thinking standardmäßig an und wird abgeschaltet [6, 7].
-* Auswertung getrennt nach Kategorien des Fragenkatalogs, besonders `widerspruch`, `nicht_beantwortbar` und `weltwissen_abgrenzung`
+* Alle Modelle laufen ohne Thinking. Bei Qwen3.5 ist Thinking standardmäßig an [6, 7]. Bei Qwen3.5 und Gemma 4 wird es mit der Einstellung "think: false" abgeschaltet [12]. Ministral 3 Instruct und EuroLLM-9B haben kein Thinking.
 * Zusätzlich gemessen werden VRAM-Bedarf und Antwortgeschwindigkeit (Token pro Sekunde)
 
-Nach dem Test werden die Ergebnisse hier ergänzt, die Option gewählt und der Status auf `accepted` gesetzt.
+Testbedingungen:
 
-Die Wahl der Laufzeitumgebung (z. B. Ollama) wird in einem eigenen ADR festgehalten.
+* Laufzeitumgebung ist Ollama 0.40.22 im Container. Alle Modelle laufen in Q4_K_M mit Temperatur 0, festem Seed, 16.384 Token Kontextlänge und höchstens 1.024 Token je Antwort. Skripte, Prompt und Einstellungen liegen in experiments/basemodel/.
+* Vier der fünf nicht beantwortbaren Fragen (q061, q063, q064, q066) haben keine passende Seite im Korpus. Dort geht eine thematisch nahe, aber unpassende Seite als Kontext mit.
+* EuroLLM-9B gibt es nicht in der Ollama-Bibliothek. Getestet wurde deshalb die Community-Quantisierung von mradermacher auf Hugging Face.
+* Ministral 3 antwortet trotz Temperatur 0 und festem Seed nicht reproduzierbar. Zwischen den Läufen vom 13.12.2026 und 14.12.2026 wichen 19 von 66 Antworten ab. Bewertet wurde der Lauf vom 14.12.2026. Die anderen vier Modelle antworteten in beiden Läufen wortgleich.
+* Die 330 Antworten wurden blind nach dem Bewertungsschema in experiments/basemodel/bewertungsschema.md bewertet
+* Ergebnisdateien und Bewertungen liegen lokal unter data/modeltests_output/ und sind nicht Teil des Repositorys.
+
+Die Wahl der Laufzeitumgebung (z. B. Ollama) kann in einem eigenen ADR festgehalten werden.
+
+### Ergebnis des Vergleichstests (16.12.2026)
+
+Gemma 4 12B gewinnt den Vergleichstest. Als einziges Modell bleibt es mit seiner Halluzinationsrate unter 5 %. Bei der Punktzahl liegt es gemeinsam mit Ministral 3 14B auf dem zweiten Platz, knapp hinter Qwen3.5 9B. Qwen3.5 4B, das einzige Modell unter 5 Mrd. Parametern, beantwortet ähnlich viele Fragen richtig. Seine Halluzinationsrate ist mit 15,2 % aber fünfmal so hoch. EuroLLM-9B schneidet am schlechtesten ab, mit der niedrigsten Punktzahl und der höchsten Halluzinationsrate.
+
+Falls das Modell nach Rücksprache mit Dirk doch ein SLM sein muss, kann Qwen3.5 4B gewählt oder ein weiterer Vergleichstest durchgeführt werden.
+
+| Modell         | richtig | teilweise | falsch | Punkte | Halluzinationsrate | ≤ 5 % | Token/s | VRAM    |
+|----------------|---------|-----------|--------|--------|--------------------|-------|---------|---------|
+| qwen3.5-9b     | 58      | 6         | 2      | 0,92   | 12,1 %             | nein  | 99,6    | 6,9 GB  |
+| gemma4-12b ¹   | 54      | 11        | 1      | 0,90   | 3,0 %              | ja    | 145,9   | 9,2 GB  |
+| ministral3-14b | 54      | 11        | 1      | 0,90   | 7,6 %              | nein  | 70,1    | 11,3 GB |
+| qwen3.5-4b     | 52      | 13        | 1      | 0,89   | 15,2 %             | nein  | 152,6   | 4,4 GB  |
+| eurollm-9b     | 45      | 17        | 4      | 0,81   | 19,7 %             | nein  | 101,1   | 8,1 GB  |
+
+- Punkte = (richtig + 0,5 × teilweise) / Anzahl bewerteter Antworten
+- Halluzinationsrate = Anteil der bewerteten Antworten mit Halluzination; ≤ 5 % ist das Kriterium aus ADR 001
+- Token/s im Mittel über alle Fragen, VRAM = Zuwachs laut nvidia-smi (max_gpu_modell_mib)
+- ¹ Token/s mit Speculative Decoding (MTP), ohne etwa 66 Token/s
 
 ### Quellen
 
@@ -160,6 +179,4 @@ Die Wahl der Laufzeitumgebung (z. B. Ollama) wird in einem eigenen ADR festgehal
 9. Mistral AI (o. J.): Ministral 3 14B Instruct 2512. Modellkarte. https://huggingface.co/mistralai/Ministral-3-14B-Instruct-2512 (10.12.2026)
 10. Mistral AI (o. J.): Ministral-3-14B-Instruct-2512-GGUF. Modell-Repository. https://huggingface.co/mistralai/Ministral-3-14B-Instruct-2512-GGUF (10.12.2026)
 11. UTTER Project (o. J.): EuroLLM-9B-Instruct-2512. Modellkarte. https://huggingface.co/utter-project/EuroLLM-9B-Instruct-2512 (10.12.2026)
-12. OpenAI (o. J.): gpt-oss-20b. Modellkarte. https://huggingface.co/openai/gpt-oss-20b (10.12.2026)
-13. Institute of Foundation Models (o. J.): K2-Horizon-7B. Modellkarte. https://huggingface.co/IFM/K2-Horizon-7B (10.12.2026)
-14. Ollama (o. J.): Thinking. Online-Dokumentation. https://docs.ollama.com/capabilities/thinking (10.12.2026)
+12. Ollama (o. J.): Thinking. Online-Dokumentation. https://docs.ollama.com/capabilities/thinking (10.12.2026)
