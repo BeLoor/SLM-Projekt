@@ -1,6 +1,10 @@
 .obsidian
 !.gitignore
 !README.md
+
 # Python
 __pycache__/
 *.py[cod]
+
+# Claude Code
+.claude/
