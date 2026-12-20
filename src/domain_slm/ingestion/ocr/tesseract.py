@@ -3,7 +3,7 @@ import tempfile
 import time
 from pathlib import Path
 
-from .base import OcrEngine, OcrResult, PageResult
+from .base import OcrEngine, OcrResult, PageResult, validate_pages
 
 
 class TesseractEngine(OcrEngine):
@@ -13,20 +13,25 @@ class TesseractEngine(OcrEngine):
         self.dpi = dpi
         self.lang = lang
 
-    def run(self, pdf: Path) -> OcrResult:
+    def run(self, pdf: Path, pages: list[int] | None = None) -> OcrResult:
         start = time.perf_counter()
         results = []
         with tempfile.TemporaryDirectory() as tmp:
+            if pages:
+                validate_pages(pdf, pages)  # pdftoppm would turn page 0 into page 1 silently
+                for page in pages:
+                    image = self._render(pdf, page, Path(tmp))
+                    results.append(PageResult(page=page, markdown=self._ocr(image)))
+            else:
+                subprocess.run(
+                    ["pdftoppm", "-r", str(self.dpi), "-gray", "-png",
+                     str(pdf), str(Path(tmp) / "p")],
+                    check=True,
+                )
 
-            subprocess.run(
-                ["pdftoppm", "-r", str(self.dpi), "-gray", "-png",
-                 str(pdf), str(Path(tmp) / "p")],
-                check=True,
-            )
-
-            for image in sorted(Path(tmp).glob("p-*.png")):
-                page = int(image.stem.split("-")[1])
-                results.append(PageResult(page=page, markdown=self._ocr(image)))
+                for image in sorted(Path(tmp).glob("p-*.png")):
+                    page = int(image.stem.split("-")[1])
+                    results.append(PageResult(page=page, markdown=self._ocr(image)))
 
         return OcrResult(
             source=pdf,
@@ -40,7 +45,7 @@ class TesseractEngine(OcrEngine):
         prefix = tmp / f"p{page}"
         subprocess.run(
             ["pdftoppm", "-f", str(page), "-l", str(page),
-             "-r", str(self.dpi), "-gray", "-singlefile",
+             "-r", str(self.dpi), "-gray", "-png", "-singlefile",
              str(pdf), str(prefix)],
             check=True,
         )

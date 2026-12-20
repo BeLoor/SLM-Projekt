@@ -1,0 +1,57 @@
+# Vergleichstest der Basismodelle (ADR 004). Ein Lauf testet ein Modell:
+#   python3 -m experiments.basemodel.run_modelltest <modell-key>
+
+ollama_url: http://localhost:11434
+ocr_ordner: data/interim/ocr/tesseract_docling
+ausgabe_ordner: data/modeltests_output
+fragen: eval/questions.jsonl
+
+# ADR 004: alle Modelle mit derselben Quantisierung. Weicht die von Ollama
+# gemeldete Quantisierung ab, bricht der Lauf ab.
+quantisierung: Q4_K_M
+
+# Geht unverändert als "options" an /api/chat.
+optionen:
+  temperature: 0
+  seed: 42
+  num_ctx: 16384
+  # Obergrenze gegen Endlosschleifen bei temperature 0; done_reason "length" zeigt eine Kürzung an.
+  num_predict: 1024
+
+# Warnung, wenn prompt_tokens diesen Anteil von num_ctx erreicht (Ollama kürzt sonst stillschweigend).
+kontext_warnung_anteil: 0.9
+# Zeitlimit je Anfrage an /api/chat in Sekunden.
+timeout_s: 600
+
+# think_false: true, wenn das Modell Thinking kann und es abgeschaltet werden muss
+# (ADR 004: alle Modelle ohne Thinking). Bei Modellen ohne Thinking meldet Ollama
+# einen Fehler, wenn think gesetzt wird. Fähigkeiten laut ollama.com (Stand 13.12.2026).
+modelle:
+  qwen3.5-9b:
+    # Quelle: https://ollama.com/library/qwen3.5:9b-q4_K_M (Fähigkeiten: thinking, tools, vision)
+    ollama_name: qwen3.5:9b-q4_K_M
+    think_false: true
+  qwen3.5-4b:
+    # Quelle: https://ollama.com/library/qwen3.5:4b-q4_K_M (Fähigkeiten: thinking, tools, vision)
+    ollama_name: qwen3.5:4b-q4_K_M
+    think_false: true
+  gemma4-12b:
+    # Quelle: https://ollama.com/library/gemma4:12b-it-q4_K_M (Fähigkeiten: thinking, tools, vision, audio)
+    # Das Ollama-Paket enthält ein MTP-Draft-Modell (444 MiB); Ollama nutzt damit Speculative Decoding
+    # (draft_num_predict 3), etwa doppelte Token/s und ca. 650 MiB mehr VRAM. Abschalten über
+    # draft_num_predict: 0 in den Optionen. Gemessen am 14.12.2026, bewusst eingeschaltet gelassen.
+    ollama_name: gemma4:12b-it-q4_K_M
+    think_false: true
+    # Erscheint in der Auswertung (auswerten.py) als Fußnote.
+    hinweis: "Token/s mit Speculative Decoding (MTP), ohne etwa 66 Token/s"
+  ministral3-14b:
+    # Quelle: https://ollama.com/library/ministral-3:14b-instruct-2512-q4_K_M (Fähigkeiten: tools, vision)
+    # Entspricht dem offiziellen GGUF aus ADR 004 [10]: Ministral-3-14B-Instruct-2512-Q4_K_M.gguf
+    ollama_name: ministral-3:14b-instruct-2512-q4_K_M
+    think_false: false
+  eurollm-9b:
+    # Nicht in der Ollama-Bibliothek. utter-project bietet kein GGUF an (ADR 004 [11]),
+    # daher die Community-Quantisierung von mradermacher (statische Quants, Datei
+    # EuroLLM-9B-Instruct-2512.Q4_K_M.gguf): https://huggingface.co/mradermacher/EuroLLM-9B-Instruct-2512-GGUF
+    ollama_name: hf.co/mradermacher/EuroLLM-9B-Instruct-2512-GGUF:Q4_K_M
+    think_false: false

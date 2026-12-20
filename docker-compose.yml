@@ -1,0 +1,18 @@
+# Aufruf aus dem Repository-Ordner:
+#   docker compose build ocr
+#   docker compose run --rm ocr tesseract
+services:
+  ocr:
+    build:
+      context: deploy
+      dockerfile: ocr.Dockerfile
+    image: slm-ocr
+    profiles: ["ocr"]
+    gpus: all
+    user: "1000:1000"
+    volumes:
+      - .:/app
+      - ocr-cache:/cache
+
+volumes:
+  ocr-cache:
