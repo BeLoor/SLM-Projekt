@@ -2,7 +2,7 @@
 status: proposed
 date: 2026-12-17
 decision-makers: BeLoor, Mystery676767
-consulted: BeLoor, Mystery676767
+consulted: BeLoor, Mystery676767, Dirk
 informed: BeLoor, Mystery676767
 ---
 # Open WebUI als RAG-Plattform
@@ -54,7 +54,7 @@ Ob eine Verbesserungsrunde zu v0.2.0 nötig ist, zeigt die Auswertung der Baseli
 2. "Vorzerlegung je Artikel im Ingest-Skript", weil sie nur das Ingest-Skript erweitert
 3. "Eigene Qdrant-Collection als externe Wissensquelle", erst wenn die Messung zeigt, dass zerteilte lange Artikel das Problem sind
 
-Jonas hat sich am 17.12.2026 für diese Option entschieden. Die Zustimmung von Eric und die Rücksprache mit Dirk zum eigenen Implementierungsanteil stehen noch aus.
+Jonas hat sich am 17.12.2026 für diese Option entschieden. Die Zustimmung von Eric steht noch aus. Bei der Rücksprache am 18.12.2026 hatte Dirk keinen Einwand gegen Open WebUI. Funktionalität ist ihm wichtiger als ein hoher eigener Implementierungsanteil.
 
 ### Konsequenzen
 
@@ -282,9 +282,10 @@ Stand der Prüfung am 20.12.2026: Port, Datenpfad und Image-Tag sind bestätigt 
 
 ### Offene Punkte
 
-* Rücksprache mit Dirk, ob der verringerte eigene Implementierungsanteil in Ordnung ist
 * Wahl des Embedding-Modells. Kandidat ist `bge-m3`. Ob es unter diesem Namen in Ollama 0.40.22 läuft und wie es auf deutschen Texten mit Erkennungsfehlern abschneidet, zeigt ein Test.
 * Grafikspeicher: Gemma 4 12B belegte im Vergleichstest 9,2 GB (ADR 004). Ob Sprachmodell und Embedding-Modell zusammen in 16 GB passen, ist nicht gemessen.
+* Zielrechner für den Betrieb: Er ist unbekannt (Stand 18.12.2026). Sicher ist nur, dass es kein High-Performance-Rechner ist, im Zweifel Dirks eigener. Gemma 4 12B belegte im Vergleichstest 9,2 GB VRAM (ADR 004). Wie sich das System auf schwächerer Hardware verhält, ist nicht gemessen.
+* Zugriff von mehreren Geräten: Ungeklärt ist, ob mehrere Geräte auf das System zugreifen sollen. Für den Anfang rechnet Dirk mit höchstens 5 Personen. Der Entwurf des Compose bindet den Port an `127.0.0.1`, Open WebUI ist damit nur vom eigenen Rechner erreichbar. Sollen andere Geräte zugreifen, muss das geändert werden.
 * Anlegen des Workspace-Modells per Skript (siehe Anmerkung c)
 * Image-Tag von Open WebUI: Der Entwurf nennt `v0.14.0`, neuer ist `v0.14.3` mit Sicherheitskorrekturen [9].
 * Vor einem Wechsel zur externen Qdrant-Collection klärt ein kurzer Machbarkeitstest die Anmerkungen (d) und (g).

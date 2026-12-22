@@ -166,6 +166,12 @@ Falls das Modell nach Rücksprache mit Dirk doch ein SLM sein muss, kann Qwen3.5
 - Token/s im Mittel über alle Fragen, VRAM = Zuwachs laut nvidia-smi (max_gpu_modell_mib)
 - ¹ Token/s mit Speculative Decoding (MTP), ohne etwa 66 Token/s
 
+### Nachtrag: Rücksprache mit Dirk vom 18.12.2026
+
+Ergänzt am 22.12.2026. Der Text oben bleibt unverändert.
+
+Dirk hat per Mail bestätigt, dass "Small Language Model" im Projekt funktional gemeint ist: ein Modell, das auf die Dokumente zum Wettbewerb spezialisiert ist. Die Grenze von 5 Mrd. Parametern nach Lu et al. [1] ist für das Projekt nicht bindend. Gemma 4 12B bleibt das gewählte Modell. Der oben genannte Rückfall auf Qwen3.5 4B ist damit nicht nötig.
+
 ### Quellen
 
 1. Lu, Z.; Li, X.; Cai, D.; Yi, R.; Liu, F.; Zhang, X.; Lane, N. D.; Xu, M. (2024): Small Language Models: Survey, Measurements, and Insights. arXiv-Preprint. DOI: 10.48550/arXiv.2409.15790
