@@ -9,7 +9,8 @@ services:
     volumes: [ "ollama:/root/.ollama" ]
     environment:
       OLLAMA_MAX_LOADED_MODELS: "2" # Sprachmodell und Embedding-Modell gleichzeitig
-      OLLAMA_CONTEXT_LENGTH: "16384" # wie im Vergleichstest
+      OLLAMA_CONTEXT_LENGTH: "16384" # wie im Vergleichstest; ohne Angabe nur 4k bei < 24 GiB VRAM
+      OLLAMA_NO_CLOUD: "1" # keine Cloud-Modelle (ADR 005, Anmerkung b)
     deploy: { resources: { reservations: { devices: [ { driver: nvidia, count: all, capabilities: [ gpu ] } ] } } }
     restart: unless-stopped
 
@@ -33,6 +34,9 @@ services:
       CHUNK_SIZE: "1024"
       CHUNK_OVERLAP: "100"
       RAG_TOP_K: "10"
+      # keine Verbindungen nach außen (ADR 005, Anmerkung b)
+      OFFLINE_MODE: "True"
+      ENABLE_COMMUNITY_SHARING: "False"
     restart: unless-stopped
 
   ocr:
