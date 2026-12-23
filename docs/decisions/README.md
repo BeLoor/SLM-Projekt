@@ -56,3 +56,5 @@ Ein angenommenes ADR wird inhaltlich nicht mehr verändert. Erlaubt sind nur Kor
 | [001](001-rag-statt-fine-tuning.md) | RAG statt Fine-Tuning | accepted | 2026-11-18 |
 | [002](002-wahl-des-texterkennungsverfahrens.md) | Wahl des Texterkennungsverfahrens | proposed | 2026-11-26 |
 | [003](003-wahl-der-host-plattform.md) | Wahl der Host-Plattform | proposed | 2026-11-28 |
+| [004](004-wahl-des-basismodells.md) | Wahl des Basismodells | accepted | 2026-12-16 |
+| [005](005-open-webui-als-rag-plattform.md) | Open WebUI als RAG-Plattform | proposed | 2026-12-17 |

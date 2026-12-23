@@ -8,3 +8,6 @@ __pycache__/
 
 # Claude Code
 .claude/
+
+# Zugangsdaten für Open WebUI
+.env

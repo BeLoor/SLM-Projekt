@@ -122,7 +122,7 @@ def main():
         zeilen.append([namen[k], str(m[k]["richtig"]), str(m[k]["teilweise"]), str(m[k]["falsch"]),
                        zahl(m[k]["punkte"]), "–" if rate is None else zahl(100 * rate, 1) + " %",
                        "–" if rate is None else ja_nein(rate <= GRENZE_HALLUZINATION),
-                       zahl(ergebnisse[k].get("mittel_token_pro_s"), 1), "–" if mib is None else zahl(mib / 1024, 1) + " GB"])
+                       zahl(ergebnisse[k].get("mittel_token_pro_s"), 1), "–" if mib is None else zahl(mib / 1024, 1) + " GiB"])
     z += ["", "## Ergebnis je Modell", ""]
     z += tabelle(["Modell", "richtig", "teilweise", "falsch", "Punkte", "Halluzinationsrate", "≤ 5 %", "Token/s", "VRAM"],
                  zeilen)

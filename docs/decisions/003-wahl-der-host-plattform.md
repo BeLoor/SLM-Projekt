@@ -11,7 +11,7 @@ informed: BeLoor, Mystery676767
 
 Im [Architekturentwurf](../planning/architekturentwurf.md) ist als erste Annahme festgehalten, dass das System auf einer schlanken Linux-Distribution läuft und die Komponenten in Docker-Containern betrieben werden. Das Modell soll wie im [Problemverständnis](../planning/problemverstaendnis.md) beschrieben, auf einer RTX 4080 SUPER laufen können. Für Entwicklung, Tests und Demonstration steht dafür ein Windows-Rechner mit dieser Grafikkarte zur Verfügung.
 
-Die Frage über die grundlagende Infrastruktur ist während der Konzeption des Tests für ADR 002 aufgekommen, denn die Ergebnisse der Tests müssen auf den späteren Betrieb übertragbar sein. Das geht am besten, wenn die Tests direkt auf der finalen Host-Plattform laufen.
+Die Frage über die grundlegende Infrastruktur ist während der Konzeption des Tests für ADR 002 aufgekommen, denn die Ergebnisse der Tests müssen auf den späteren Betrieb übertragbar sein. Das geht am besten, wenn die Tests direkt auf der finalen Host-Plattform laufen.
 
 Host-Plattform meint hier alles, was unterhalb der Container liegt: Betriebssystem, Virtualisierung, Container-Laufzeit und GPU-Anbindung.
 
@@ -45,7 +45,7 @@ Auf welcher Host-Plattform laufen die Komponenten, damit Tests, Demonstration un
 
 "Docker Engine direkt in einer WSL2-Distribution", weil damit alle Muss-Kriterien auf der vorhandenen Hardware erfüllt werden und die Einrichtung leicht auf einen Linux-Server übertragbar ist. Docker Desktop wäre zwar unter Windows initial schneller eingerichtet, aber es bringt die Docker Engine und GPU-Anbindung über einen eigenen Windows-Installer mit und wird anders gepflegt als ein Linux-Server.
 
-Als WSL2-Distribution wird Ubuntu genutzt, das `wsl --install` standardmäßig installiert [10]. Dort ist systemd bereits aktiv, sodass Docker als Dienst laufen kann, ohne dass es nach jedem Start der Distribution von Hand gestartet werden muss. [9]. Die genaue Ubuntu-Version ist 22.04.
+Als WSL2-Distribution wird Ubuntu genutzt, das `wsl --install` standardmäßig installiert [10]. Dort ist systemd bereits aktiv, sodass Docker als Dienst laufen kann, ohne dass es nach jedem Start der Distribution von Hand gestartet werden muss [9]. Die genaue Ubuntu-Version ist 22.04.
 
 In der `.wslconfig` wird `instanceIdleTimeout=-1` gesetzt, damit WSL die Distribution nicht automatisch beendet [4] (siehe Konsequenzen).
 
@@ -54,7 +54,7 @@ In der `.wslconfig` wird `instanceIdleTimeout=-1` gesetzt, damit WSL die Distrib
 * Gut, weil die Container unverändert auf einem Linux-Server mit NVIDIA-GPU laufen
 * Gut, weil Tests auf den späteren Betrieb übertragbar sind
 * Gut, weil Windows-Rechner und Linux-Server mit derselben Anleitung eingerichtet werden. Unterschied ist nur der NVIDIA-Treiber, denn ein Linux-Treiber darf in WSL2 nicht installiert werden [2].
-* Gut, weil die GPU im Container mit nahezu nativer Leistung nutzbar ist [2]
+* Gut, weil die GPU im Container mit nahezu nativer Leistung nutzbar ist [2].
 * Gut, weil Docker Engine unter Apache 2.0 steht [11]. Die Lizenzbedingungen von Docker Desktop gelten damit auch dann nicht, wenn später eine größere Organisation das System betreibt [5].
 * Schlecht, weil die Einrichtung mehr Schritte braucht als mit Docker Desktop. Docker Engine und NVIDIA Container Toolkit werden in der Distribution installiert [12, 13]. Die Schritte werden als Skript im Repository abgelegt.
 * Schlecht, weil eine zusätzliche Einstellung nötig ist. Ohne `instanceIdleTimeout=-1` beendet WSL die Distribution nach 15 Sekunden ohne Nutzung [4].
