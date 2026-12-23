@@ -46,16 +46,16 @@ Ein weiteres Modell lässt sich als neuer Eintrag in `modelle.yaml` ergänzen. `
 
 ## Bewertung
 
-Zwei Personen bewerten die Antworten aller fünf Modelle von Hand, jede eine Hälfte der Fragen: Teil 1 sind die Fragen mit ungerader Nummer, Teil 2 die mit gerader. Das sind je 33 Fragen mit 5 Antworten, etwa eine Stunde pro Person. Welches Modell eine Antwort geschrieben hat, wird nicht angezeigt.
+Die Antworten aller fünf Modelle werden von Hand bewertet, in zwei Teilen: Teil 1 sind die Fragen mit ungerader Nummer, Teil 2 die mit gerader. Das sind je 33 Fragen mit 5 Antworten, etwa eine Stunde pro Teil. Eine Person kann beide Teile nacheinander bewerten, oder zwei Personen teilen sie unter sich auf. Welches Modell eine Antwort geschrieben hat, wird nicht angezeigt.
 
-**1. Vorbereitung am eigenen Rechner.** Du brauchst den aktuellen Stand dieses Repos und von der anderen Person zwei Dinge, die nicht im Repo liegen:
+**1. Vorbereitung am eigenen Rechner.** Du brauchst den aktuellen Stand dieses Repos und zwei Dinge, die nicht im Repo liegen. Wer die Modelle nicht selbst getestet hat, bekommt sie von der Person, die den Test ausgeführt hat:
 
 - die fünf aktuellen Ergebnisdateien (`<modell-key>_<datum>.json`) nach `data/modeltests_output/`
 - den OCR-Ordner nach `data/interim/ocr/tesseract_docling/` (für die Anzeige der Quellseiten)
 
 Python 3.10 mit PyYAML genügt, Netz und GPU werden nicht gebraucht.
 
-**2. Starten** aus dem Repo-Root, mit deinem Vornamen (klein geschrieben) und deinem Teil:
+**2. Starten** aus dem Repo-Root, mit deinem Vornamen (klein geschrieben) und dem Teil. Wer allein bewertet, führt den Befehl nacheinander mit `--teil 1` und `--teil 2` und demselben Namen aus:
 
 ```bash
 python3 -m experiments.basemodel.bewerten --name anna --teil 2
@@ -65,9 +65,9 @@ Je Antwort eine Zeile eingeben und mit Enter bestätigen, z. B. `rn` (richtig, k
 
 **3. Pausieren und Fortsetzen.** Jede Bewertung wird sofort gespeichert. Mit `x` (oder durch Schließen des Fensters) aufhören, mit demselben Befehl geht es bei der ersten unbewerteten Antwort weiter.
 
-**4. Abgeben.** Am Ende meldet das Programm, dass der Teil fertig ist. Dann die eigene Datei `data/modeltests_output/bewertungen/<name>.jsonl` an die auswertende Person schicken. Die legt sie bei sich in denselben Ordner.
+**4. Abgeben** (nur bei zwei Personen). Am Ende meldet das Programm, dass der Teil fertig ist. Dann die eigene Datei `data/modeltests_output/bewertungen/<name>.jsonl` an die auswertende Person schicken. Die legt sie bei sich in denselben Ordner.
 
-**5. Auswerten** (auswertende Person), wenn beide Dateien in `data/modeltests_output/bewertungen/` liegen:
+**5. Auswerten** (auswertende Person), wenn beide Teile bewertet sind und die Bewertungsdateien in `data/modeltests_output/bewertungen/` liegen:
 
 ```bash
 python3 -m experiments.basemodel.auswerten

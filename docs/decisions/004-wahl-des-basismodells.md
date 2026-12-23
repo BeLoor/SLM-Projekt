@@ -37,14 +37,14 @@ Wie diese fünf Modelle ausgewählt wurden, steht unter [Auswahl der Optionen](#
 
 ## Entscheidung
 
-Gewählte Option: Gemma 4 12B. Die Entscheidung wurde nach dem Vergleichstest getroffen, der unter "Weitere Informationen" beschrieben ist.
+Gewählte Option: Gemma 4 12B, weil es im [Vergleichstest](#ergebnis-des-vergleichstests-16122026) als einziges Modell unter 5 % Halluzinationen bleibt (3,0 %) und bei den Punkten fast gleichauf mit dem besten Modell liegt (0,90 zu 0,92).
 
 ### Konsequenzen
 
 * Gut, weil die Wahl auf Messungen mit den eigenen Testdaten beruht und nicht nur auf allgemeinen Benchmarks
 * Gut, weil der Vergleichstest gleichzeitig die Messgrundlage für die Halluzinationsrate aus ADR 001 liefert
 * Gut, weil das Modell über die Laufzeitumgebung austauschbar bleibt, falls später ein besseres Modell erscheint
-* Schlecht, weil der Vergleichstest vor der Entscheidung Zeit kostete
+* Schlecht, weil Gemma 4 12B mehr VRAM belegt als die kleineren Optionen und damit weniger Platz für Kontext und Embedding-Modell bleibt
 * Schlecht, weil ein späterer Modellwechsel eine erneute Evaluation erfordert
 
 ### Bestätigung
@@ -72,7 +72,7 @@ Kleinere Variante derselben Modellreihe [2].
 * Gut, weil es laut Artificial Analysis Modelle mit etwa doppelt so vielen Parametern übertrifft [2]
 * Gut, weil es am wenigsten VRAM braucht und schnell antwortet
 * Neutral, weil auch diese Werte mit Thinking gemessen wurden [2]
-* Schlecht, weil kleinere Modelle mehr Kapazität verlieren. Ob es Widersprüche und fehlende Informationen zuverlässig erkennt, muss der Test zeigen.
+* Schlecht, weil seine Halluzinationsrate im Vergleichstest mit 15,2 % deutlich über der Grenze von 5 % liegt
 
 ### Gemma 4 12B
 
@@ -100,7 +100,7 @@ Vollständig offenes Modell eines europäischen Forschungskonsortiums, trainiert
 
 * Gut, weil Deutsch zu den Schwerpunktsprachen gehört [5]
 * Gut, weil neben den Gewichten auch Trainingsdaten und Code offen sind [5]. Das passt zu einem wissenschaftlichen Projekt.
-* Schlecht, weil es nicht auf allgemeine Leistungsfähigkeit optimiert ist. Wie es im Vergleich zu Qwen3.5 und Gemma 4 abschneidet, muss der Test zeigen.
+* Schlecht, weil es im Vergleichstest die niedrigste Punktzahl (0,81) und die höchste Halluzinationsrate (19,7 %) hat
 
 ## Weitere Informationen
 
@@ -111,7 +111,7 @@ Die fünf Optionen sind eine Vorauswahl. Den ganzen Markt haben wir nicht vergli
 Für alle fünf Modelle gelten dieselben Bedingungen aus den Entscheidungstreibern:
 
 * Die Lizenz erlaubt die Nutzung im Projekt. Alle fünf stehen unter Apache 2.0 [4, 6, 7, 8, 11].
-* Laut Modellkarte kann das Modell mehrere Sprachen. Ministral 3 und EuroLLM-9B nennen Deutsch ausdrücklich [9, 11]. Qwen3.5 und Gemma 4 nennen nur Zahlen. Qwen3.5 unterstützt 201 Sprachen und Dialekte [6, 7]. Gemma 4 unterstützt über 35 Sprachen und wurde mit über 140 trainiert [8]. Wie gut ihr Deutsch ist, zeigt aber erst der Test.
+* Laut Modellkarte kann das Modell mehrere Sprachen. Ministral 3 und EuroLLM-9B nennen Deutsch ausdrücklich [9, 11]. Qwen3.5 und Gemma 4 nennen nur Zahlen. Qwen3.5 unterstützt 201 Sprachen und Dialekte [6, 7]. Gemma 4 unterstützt über 35 Sprachen und wurde mit über 140 trainiert [8].
 * Die quantisierten Gewichte belegen höchstens gut die Hälfte des VRAM. Beim größten Modell, Ministral 3 14B, sind sie in Q4_K_M 8,24 GB groß [10]. Die anderen Modelle haben weniger Parameter [6, 7, 8, 11].
 
 Von jeder Modellreihe wird die neueste Generation getestet, die es mit höchstens 14 Mrd. Parametern gibt (Stand 10.12.2026). Davon kommt jeweils die größte Variante in den Test. Aus der Qwen3.5-Reihe kommt zusätzlich die 4B-Variante dazu. Kleinere Größen der anderen Reihen wurden nicht aufgenommen, damit der Test bei fünf Modellen bleibt.
@@ -151,15 +151,15 @@ Die Wahl der Laufzeitumgebung (z. B. Ollama) kann in einem eigenen ADR festgehal
 
 Gemma 4 12B gewinnt den Vergleichstest. Als einziges Modell bleibt es mit seiner Halluzinationsrate unter 5 %. Bei der Punktzahl liegt es gemeinsam mit Ministral 3 14B auf dem zweiten Platz, knapp hinter Qwen3.5 9B. Qwen3.5 4B, das einzige Modell unter 5 Mrd. Parametern, beantwortet ähnlich viele Fragen richtig. Seine Halluzinationsrate ist mit 15,2 % aber fünfmal so hoch. EuroLLM-9B schneidet am schlechtesten ab, mit der niedrigsten Punktzahl und der höchsten Halluzinationsrate.
 
-Falls das Modell nach Rücksprache mit Dirk doch ein SLM sein muss, kann Qwen3.5 4B gewählt oder ein weiterer Vergleichstest durchgeführt werden.
+Die Ergebnisse sind mit Einschränkungen zu lesen. Die 3,0 % entsprechen 2 von 66 Antworten und der Abstand zu Ministral 3 14B (5 von 66) kann deshalb auch Zufall sein. Bei widersprüchlichen Quellen schneidet Gemma 4 12B mit 0,75 Punkten schwächer ab als Qwen3.5 9B mit 0,88 (8 Fragen). Außerdem bekamen die Modelle die passenden Seiten vorgegeben, daher sollte die Halluzinationsrate mit dem fertigen Retrieval erneut gemessen werden.
 
-| Modell         | richtig | teilweise | falsch | Punkte | Halluzinationsrate | ≤ 5 % | Token/s | VRAM    |
-|----------------|---------|-----------|--------|--------|--------------------|-------|---------|---------|
-| qwen3.5-9b     | 58      | 6         | 2      | 0,92   | 12,1 %             | nein  | 99,6    | 6,9 GB  |
-| gemma4-12b ¹   | 54      | 11        | 1      | 0,90   | 3,0 %              | ja    | 145,9   | 9,2 GB  |
-| ministral3-14b | 54      | 11        | 1      | 0,90   | 7,6 %              | nein  | 70,1    | 11,3 GB |
-| qwen3.5-4b     | 52      | 13        | 1      | 0,89   | 15,2 %             | nein  | 152,6   | 4,4 GB  |
-| eurollm-9b     | 45      | 17        | 4      | 0,81   | 19,7 %             | nein  | 101,1   | 8,1 GB  |
+| Modell         | richtig | teilweise | falsch | Punkte | Halluzinationsrate | ≤ 5 % | Token/s | VRAM     |
+|----------------|---------|-----------|--------|--------|--------------------|-------|---------|----------|
+| qwen3.5-9b     | 58      | 6         | 2      | 0,92   | 12,1 %             | nein  | 99,6    | 6,9 GiB  |
+| gemma4-12b ¹   | 54      | 11        | 1      | 0,90   | 3,0 %              | ja    | 145,9   | 9,2 GiB  |
+| ministral3-14b | 54      | 11        | 1      | 0,90   | 7,6 %              | nein  | 70,1    | 11,3 GiB |
+| qwen3.5-4b     | 52      | 13        | 1      | 0,89   | 15,2 %             | nein  | 152,6   | 4,4 GiB  |
+| eurollm-9b     | 45      | 17        | 4      | 0,81   | 19,7 %             | nein  | 101,1   | 8,1 GiB  |
 
 - Punkte = (richtig + 0,5 × teilweise) / Anzahl bewerteter Antworten
 - Halluzinationsrate = Anteil der bewerteten Antworten mit Halluzination; ≤ 5 % ist das Kriterium aus ADR 001
@@ -168,9 +168,9 @@ Falls das Modell nach Rücksprache mit Dirk doch ein SLM sein muss, kann Qwen3.5
 
 ### Nachtrag: Rücksprache mit Dirk vom 18.12.2026
 
-Ergänzt am 22.12.2026. Der Text oben bleibt unverändert.
+Ergänzt am 22.12.2026.
 
-Dirk hat per Mail bestätigt, dass "Small Language Model" im Projekt funktional gemeint ist: ein Modell, das auf die Dokumente zum Wettbewerb spezialisiert ist. Die Grenze von 5 Mrd. Parametern nach Lu et al. [1] ist für das Projekt nicht bindend. Gemma 4 12B bleibt das gewählte Modell. Der oben genannte Rückfall auf Qwen3.5 4B ist damit nicht nötig.
+Dirk hat per Mail bestätigt, dass "Small Language Model" im Projekt funktional gemeint ist: ein Modell, das auf die Dokumente zum Wettbewerb spezialisiert ist. Die Grenze von 5 Mrd. Parametern nach Lu et al. [1] ist für das Projekt nicht bindend. Gemma 4 12B bleibt das gewählte Modell.
 
 ### Quellen
 
