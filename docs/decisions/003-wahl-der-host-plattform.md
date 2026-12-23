@@ -1,6 +1,6 @@
 ---
-status: proposed
-date: 2026-11-28
+status: accepted
+date: 2026-12-23
 decision-makers: BeLoor, Mystery676767
 consulted: BeLoor, Mystery676767
 informed: BeLoor, Mystery676767

@@ -1,14 +1,16 @@
 # SLM-Projekt
-Small Language Model, enwtickelt um Fragen zum Newcomer-Musikwettbewerb „Local Heroes“ zu beantwortet. Die Datenbasis auf der getestet wurde sind digitalisierte Zeitungsartikel. Über eine auomatische Pipeline können neue Quellen hinzugefügt werden.
+RAG-System basierend auf einem (Small) Language Model, ursprünglich entwickelt um Fragen zum Newcomer-Musikwettbewerb „Local Heroes“ zu beantwortet. 
+  
+Die Datenbasis auf der getestet wurde sind gescannte Zeitungsartikel. Sie wurden mittels OCR zu md-Dateien umgewandelt. Über eine auomatische Pipeline können neue Quellen hinzugefügt werden.
 
 ## Data
-Hier können im lokelen Repo Testdaten und später auch die richtigen Daten abgelegt werden. Der Inhalt dieser Ordner wird durch .gitignore immer ausgeschlossen, damit Datenschutz und Uhrheberecht gewahrt werden können.
+Hier können im lokalen Repo Testdaten und später auch die richtigen Daten abgelegt werden. Der Inhalt dieser Ordner wird durch .gitignore immer ausgeschlossen, damit Datenschutz und Uhrheberecht gewahrt werden können.
 
 ## Docs
 Ablageort für allgemeine Planung und die ADR
 
 ## Experiments
-Falls notwendig testen wir hier unterschiedliche Optionen, bevor sie in einem ADR als gewählte Option bestätigt werden
+Hier werden die unterschiedliche Optionen für einzelne Bestandteile , bevor sie in einem ADR als gewählte Option bestätigt werden
 
 ## Einrichtung
 Die Host-Plattform ist in [ADR 003](docs/decisions/003-wahl-der-host-plattform.md) festgelegt: Docker Engine und NVIDIA Container Toolkit in Ubuntu unter WSL2 (oder auf einem Linux-Server). Nach dem Klonen im WSL-Dateisystem:
